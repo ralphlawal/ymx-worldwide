@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>YMX WORLDWIDE</title>
+<style>
+  :root{
+    --gold:#ffd700;
+    --gold-2:#ffea7a;
+    --black:#000;
+    --ink:#0b0b10;
+    --ink-2:#12121a;
+    --text:#ffffff;
+    --muted:#b8b8b8;
+    --radius:20px;
+    --shadow:0 14px 40px rgba(0,0,0,.55);
+    --maxw:1200px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 420px at 15% -10%, rgba(255,215,0,.12), transparent 50%),
+      radial-gradient(700px 320px at 100% -10%, rgba(255,215,0,.08), transparent 50%),
+      var(--black);
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:saturate(140%) blur(8px);
+    background:rgba(0,0,0,.75);
+    border-bottom:1px solid rgba(255,215,0,.18);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; height:76px}
+  .brand{display:flex; align-items:center; gap:14px}
+  .brand img{height:52px; width:auto}
+  nav ul{list-style:none; display:flex; gap:22px; margin:0; padding:0}
+  nav a{color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.3px}
+  nav a:hover{color:var(--gold)}
+
+  .menu-btn{display:none}
+  @media (max-width:900px){
+    nav ul{display:none}
+    .menu-btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.12); color:var(--text)}
+  }
+  /* Mobile drawer */
+  .drawer{position:fixed; inset:0 0 0 auto; width:86%; max-width:360px; background:var(--ink-2);
+    transform:translateX(100%); transition:transform .3s ease; box-shadow:var(--shadow); z-index:60; display:flex; flex-direction:column}
+  .drawer.open{transform:translateX(0)}
+  .drawer header{border:none; background:transparent}
+  .drawer nav ul{display:grid; gap:10px; padding:18px}
+  .drawer nav a{padding:12px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02))}
+  .drawer-top{display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid rgba(255,255,255,.06)}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px;
+    background:linear-gradient(135deg, var(--gold), var(--gold-2)); color:#000; font-weight:800; border:none}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    min-height:86vh;
+    display:grid; place-items:center;
+    text-align:center;
+    overflow:hidden;
+    border-bottom:1px solid rgba(255,215,0,.14);
+  }
+  /* gradient fallback + optional local image on top */
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(1000px 520px at 10% 0%, rgba(255,215,0,.18), transparent 45%),
+      linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.7));
+    z-index:0;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:0;
+    background: url('images/hhh.png') center / cover no-repeat;
+    opacity:.35; /* if you haven't added hero-bg.jpg yet, nothing breaks */
+  }
+  .hero-inner{position:relative; z-index:1; padding:40px 20px}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:6px 12px; border-radius:999px;
+    background:rgba(255,215,0,.12); color:#ffeaa7; border:1px solid rgba(255,215,0,.35); font-weight:700}
+  .hero h1{font-size: clamp(32px, 6vw, 60px); margin:16px 0 10px; letter-spacing:-.5px}
+  .hero p{max-width:800px; margin:0 auto 22px; color:var(--muted); font-size:18px}
+  .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .cta-alt{padding:12px 18px; border-radius:999px; color:var(--text);
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.12)}
+
+  /* Sections */
+  section{padding:60px 0}
+  .section-head{display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:20px}
+  .section-head h2{font-size: clamp(24px, 4vw, 36px); margin:0}
+  .section-head p{margin:6px 0 0; color:var(--muted)}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+    transition: transform .2s ease, border-color .2s ease}
+  .card:hover{transform:translateY(-4px); border-color:rgba(255,255,255,.2)}
+  .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+
+  /* Artists grid – larger, stylish */
+  .person{grid-column:span 3; display:flex; flex-direction:column}
+  .thumb{position:relative; aspect-ratio: 4 / 5; background:
+      radial-gradient(60% 50% at 30% 20%, rgba(255,215,0,.25), transparent 40%),
+      linear-gradient(135deg, #232323, #121212)}
+  .thumb img{width:100%; height:100%; object-fit:cover}
+  .meta{padding:14px 16px}
+  .name{font-weight:800; letter-spacing:.2px}
+  .role{color:var(--muted); font-size:14px; margin-top:6px}
+  @media (max-width:1100px){ .person{grid-column:span 4} }
+  @media (max-width:800px){ .person{grid-column:span 6} }
+  @media (max-width:520px){ .person{grid-column:span 12} }
+
+  /* Studio (Music & Photo) */
+  .feature{grid-column:span 6; padding:18px; display:grid; grid-template-columns:120px 1fr; gap:16px; align-items:center}
+  .icon{
+    width:100%; aspect-ratio:1/1; border-radius:16px;
+    background:linear-gradient(135deg, var(--gold), var(--gold-2));
+    display:grid; place-items:center; color:#000; font-weight:900; font-size:28px
+  }
+  @media (max-width:800px){ .feature{grid-column:span 12; grid-template-columns:90px 1fr} }
+
+  /* Team grid */
+  .team .person .thumb{aspect-ratio: 1 / 1}
+
+  /* Releases/Music covers */
+  .release{grid-column:span 4; display:flex; flex-direction:column}
+  .cover{aspect-ratio:1/1; background:
+      radial-gradient(circle at 35% 25%, rgba(255,215,0,.25), transparent 40%),
+      linear-gradient(135deg, #222, #141414)}
+  .cover img{width:100%; height:100%; object-fit:cover}
+
+  @media (max-width:900px){ .release{grid-column:span 6} }
+  @media (max-width:600px){ .release{grid-column:span 12} }
+
+  /* Blog banner */
+  .blog{padding:28px; border:1px solid rgba(255,255,255,.1); border-radius:var(--radius);
+    background:linear-gradient(135deg, rgba(255,215,0,.08), rgba(255,255,255,.02))}
+
+  /* Footer */
+  footer{padding:34px 0 60px; border-top:1px solid rgba(255,255,255,.08); color:var(--muted); text-align:center}
+  .socials{display:flex; justify-content:center; gap:14px; margin-top:10px}
+  .socials a{display:inline-flex; width:42px; height:42px; border-radius:12px; align-items:center; justify-content:center;
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08)}
+
+  /* Image fallback placeholder (gold card) */
+  .ph{display:none; position:absolute; inset:0; place-items:center; color:#000; font-weight:900; font-size:18px;
+    background:linear-gradient(135deg, var(--gold), var(--gold-2))}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="YMX Worldwide home">
+      <img src="logo.png" alt="YMX WORLDWIDE Logo" data-ph="YMX">
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#artists">Artists</a></li>
+        <li><a href="#studio">Studios</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#music">Releases</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="openMenu">☰ Menu</button>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-top">
+    <strong>YMX WORLDWIDE</strong>
+    <button class="cta-alt" id="closeMenu">Close</button>
+  </div>
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#artists">Artists</a></li>
+      <li><a href="#studio">Studios</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#music">Releases</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">We love music and its enthusiasts.</span>
+    <h1>YMX WORLDWIDE — Nigeria-born label & media house</h1>
+    <p>We build artists with sound strategy, content that pops, and placements that move careers — from the studio to the stage to the timeline.</p>
+    <div class="cta-row">
+      <a class="btn" href="#artists">Meet Our Artists</a>
+      <a class="cta-alt" href="#studio">Explore Our Studios</a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>About YMX WORLDWIDE</h2>
+        <p>Label • Studio • Media</p>
+      </div>
+    </div>
+    <div class="card" style="padding:22px">
+      <p style="margin:0; color:var(--muted); font-size:18px; line-height:1.7">
+        YMX WORLDWIDE is home to <strong>5 artists</strong> powered by a sharp team: <strong>1 producer</strong>, <strong>2 social media managers</strong>,
+        <strong>1 marketer</strong>, and our <strong>CEO</strong>. We run an in-house <strong>music studio</strong> and <strong>photo studio</strong> so
+        creativity never slows. Our official blog, <strong>YMX Entertainment</strong>, brings fans releases, stories, and culture—straight from the source.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Artists -->
+<section id="artists">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>Artists</h2><p>Our growing roster.</p></div>
+      <a class="cta-alt" href="#contact">Book Promo</a>
+    </div>
+
+    <div class="grid">
+      <!-- 5 artists, big stylish cards -->
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/image5.png">
+          <div class="ph">A1</div>
+        </div>
+        <div class="meta">
+          <div class="name">SHMOKES</div>
+          <div class="role">Afrobeats</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/image4.png" alt="Artist 2" data-ph="A2">
+          <div class="ph">A2</div>
+        </div>
+        <div class="meta">
+          <div class="name">MAYORCRUIZ</div>
+          <div class="role">Afrobeats</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+        <img src="images/image1.png" alt="Artist 3" data-ph="A3">
+          <div class="ph">A3</div>
+        </div>
+        <div class="meta">
+          <div class="name">STAECI MOORE</div>
+          <div class="role">Afrobeats</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/image3.png" alt="Artist 4" data-ph="A4">
+          <div class="ph">A4</div>
+        </div>
+        <div class="meta">
+          <div class="name">DUNTON ASA</div>
+          <div class="role">Afrobeats, Hip-Hop</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/image2.png" alt="Artist 5" data-ph="A5">
+          <div class="ph">A5</div>
+        </div>
+        <div class="meta">
+          <div class="name">JOSIANAH</div>
+          <div class="role">R&B, Afrobeats</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Studios -->
+<section id="studio">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>In-House Studios</h2><p>Create. Shoot. Ship.</p></div>
+      <a class="btn" href="#contact">Book A Session</a>
+    </div>
+
+    <div class="grid">
+      <div class="card feature">
+        <div class="icon">🎧</div>
+        <div>
+          <h3 style="margin:0 0 6px">Music Studio</h3>
+          <p style="margin:0; color:var(--muted)">Recording, production, mixing & mastering. Industry-ready vocals, writing camps, and private listening sessions.</p>
+        </div>
+      </div>
+
+      <div class="card feature">
+        <div class="icon">📸</div>
+        <div>
+          <h3 style="margin:0 0 6px">Photo Studio</h3>
+          <p style="margin:0; color:var(--muted)">Covers, editorials, and socials. Set design, lookbooks, and content days to keep your feed fresh.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section id="team" class="team">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>Team</h2><p>Operations behind the music.</p></div>
+    </div>
+
+    <div class="grid">
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/ceo (1).png" alt="CEO" data-ph="CEO">
+          <div class="ph">CEO</div>
+        </div>
+        <div class="meta">
+          <div class="name">YMX</div>
+          <div class="role">Chief Executive Officer</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/swag.png" alt="Producer" data-ph="PROD">
+          <div class="ph">PROD</div>
+        </div>
+        <div class="meta">
+          <div class="name">SWAGZCHORD</div>
+          <div class="role">Producer</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/ymxx.png" alt="Social Media Manager 1" data-ph="SMM">
+          <div class="ph">SMM</div>
+        </div>
+        <div class="meta">
+          <div class="name">Plus 1</div>
+          <div class="role">Manager</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/ymxx.png" alt="Social Media Manager 2" data-ph="SMM">
+          <div class="ph">SMM</div>
+        </div>
+        <div class="meta">
+          <div class="name">Mora</div>
+          <div class="role">Social Media Manager</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/ceo (2).png" alt="Marketer" data-ph="MKT">
+          <div class="ph">MKT</div>
+        </div>
+        <div class="meta">
+          <div class="name">UWEM DEE</div>
+          <div class="role">Marketing</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/ceo (3).png" alt="Team Option 1" data-ph="TEAM">
+          <div class="ph">TEAM</div>
+        </div>
+        <div class="meta">
+          <div class="name">Team Member</div>
+          <div class="role">Operations</div>
+        </div>
+      </article>
+
+      <article class="card person">
+        <div class="thumb">
+          <img src="images/ymxx.png" alt="Team Option 2" data-ph="TEAM">
+          <div class="ph">TEAM</div>
+        </div>
+        <div class="meta">
+          <div class="name">Team Member</div>
+          <div class="role">A&R</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Releases -->
+<section id="music">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>Latest Releases</h2><p>Fresh drops from the roster.</p></div>
+      <a class="cta-alt" href="#contact">Submit Your Music</a>
+    </div>
+
+    <div class="grid">
+      <article class="card release">
+        <div class="cover">
+          <img src="images/high (3).png" alt="Song Cover 1" data-ph="YMX">
+          <div class="ph">YMX</div>
+        </div>
+        <div class="meta">
+          <div class="name">High</div>
+          <div class="role">JOSIANAH • 2025</div>
+        </div>
+      </article>
+
+      <article class="card release">
+        <div class="cover">
+          <img src="images/high (2).png" alt="Song Cover 2" data-ph="YMX">
+          <div class="ph">YMX</div>
+        </div>
+        <div class="meta">
+          <div class="name">Update</div>
+          <div class="role">MAYORCRUIZ • 2025</div>
+        </div>
+      </article>
+
+      <article class="card release">
+        <div class="cover">
+          <img src="images/high (1).png" alt="Song Cover 3" data-ph="YMX">
+          <div class="ph">YMX</div>
+        </div>
+        <div class="meta">
+          <div class="name">Update</div>
+          <div class="role">Mayorcruiz • 2025</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Blog -->
+<section id="blog">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>YMX Entertainment — Our Blog</h2><p>News, stories, and releases.</p></div>
+    </div>
+    <div class="blog">
+      <p style="margin:0; color:var(--muted)">
+        Dive into behind-the-scenes studio moments, campaign recaps, and weekly picks on <strong>YMX Entertainment</strong>.
+        Interviews, spotlights, and announcements—curated by our media team.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact / Footer -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>Contact</h2><p>Bookings • PR • Partnerships</p></div>
+    </div>
+    <div class="card" style="padding:20px">
+      <p style="margin:0; color:var(--muted)">Email: <a href="mailto:info@ymxworldwide.com" style="color:var(--gold)">info@ymxworldwide.com</a></p>
+      <p style="margin:8px 0 0; color:var(--muted)">Instagram: @ymxworldwide • X/Twitter: @ymxworldwide</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>© 2025 YMX WORLDWIDE. All rights reserved.</div>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="Twitter">X</a>
+      <a href="#" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile drawer
+  const drawer = document.getElementById('drawer');
+  const openBtn = document.getElementById('openMenu');
+  const closeBtn = document.getElementById('closeMenu');
+  if(openBtn){ openBtn.onclick = () => drawer.classList.add('open'); }
+  if(closeBtn){ closeBtn.onclick = () => drawer.classList.remove('open'); }
+
+  // Gold placeholder if a local image is missing
+  function makeSVG(text){
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'>
+      <defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>
+        <stop offset='0%' stop-color='%23ffd700'/><stop offset='100%' stop-color='%23ffea7a'/></linearGradient></defs>
+      <rect width='100%' height='100%' fill='url(%23g)'/>
+      <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'
+        font-family='system-ui, -apple-system, Segoe UI, Roboto, Arial' font-size='80' font-weight='900' fill='%23000'>${text}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+  document.querySelectorAll('img[data-ph]').forEach(img=>{
+    img.addEventListener('error', ()=>{ img.src = makeSVG(img.getAttribute('data-ph')||'YMX'); });
+  });
+</script>
+
+</body>
+</html>
